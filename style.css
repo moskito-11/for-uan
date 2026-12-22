@@ -1,0 +1,368 @@
+@font-face {
+  font-family: Mali;
+  font-weight: 700;
+  src: url(mali.woff2) format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: Itim;
+  font-weight: 400;
+  src: url(itim.woff2) format('woff2');
+  font-display: swap;
+}
+:root {
+  --milk: #fffcf6;
+  --ink: #754440;
+  --rose: #df4269;
+  --stitch: #ffb2bb;
+  --space: clamp(18px, 3.2vw, 42px);
+  --puppy-size: clamp(220px, 33svh, 308px);
+  color-scheme: light;
+}
+* {box-sizing: border-box}
+body, h1, h2, p {margin: 0}
+body {
+  position: relative;
+  color: var(--ink);
+  background: #ffe6ed;
+  font: 400 1rem/1.55 Itim, Tahoma, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+button {
+  appearance: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  touch-action: manipulation;
+  transition: transform 180ms, box-shadow 180ms, background-color 180ms;
+}
+button:focus-visible {outline: 3px solid #963764; outline-offset: 6px}
+button:active {transform: scale(.96)}
+img, svg {display: block; user-select: none; pointer-events: none; -webkit-user-drag: none}
+h1:focus, h2:focus {outline: none}
+[hidden] {display: none !important}
+.symbols {position: absolute; width: 0; height: 0}
+
+/* Blush gingham with little sewn-on shapes */
+.backdrop, .confetti {position: fixed; inset: 0; overflow: hidden; pointer-events: none}
+.backdrop {
+  position: absolute;
+  --check: rgba(253,147,171,.14);
+  background:
+    radial-gradient(ellipse at center, #fff7ef85, transparent 80%),
+    linear-gradient(90deg, var(--check) 50%, transparent 50%) 0 0/52px 52px,
+    linear-gradient(var(--check) 50%, transparent 50%) 0 0/52px 52px,
+    #ffeef0;
+}
+.floaties {
+  position: absolute;
+  width: min(100%, 1580px);
+  height: min(100%, 1050px);
+  inset: 0;
+  margin: auto;
+}
+.floaties > * {position: absolute}
+.plush {filter: drop-shadow(1px 7px 5px #b2435728)}
+.heart {width: 7.5%; max-width: 114px; top: 19%; left: 16%; transform: rotate(-18deg)}
+.star {width: 5.9%; max-width: 84px; top: 21%; right: 18%; transform: rotate(15deg)}
+.patch {width: 9.7%; max-width: 145px; top: 72%; right: 14%; transform: rotate(-5deg)}
+.heart-small {width: 3.6%; max-width: 58px; top: 77%; left: 21%; transform: rotate(18deg)}
+.trail {color: #f1839e99; width: 17%; height: 14%; left: 4.7%; top: 65%; transform: rotate(-19deg)}
+.twinkle {width: 2.1%; aspect-ratio: 40/44; color: #fffdf9}
+.t1 {top: 14%; left: 13.5%}
+.t2 {top: 12.7%; left: 16%; width: 1%}
+.t3 {top: 49%; left: 20%; width: 2.4%}
+.t4 {top: 63%; right: 21%; width: 2.8%}
+.t5 {top: 62%; right: 20%; width: 1.2%}
+.t6 {top: 32%; right: 9%}
+.t7 {top: 88%; left: 28%; width: 1.5%}
+.sweet {width: 1.8%; aspect-ratio: 10/9; color: #ffa7b9}
+.s1 {top: 39%; left: 7%; transform: rotate(16deg)}
+.s2 {top: 89%; right: 26%; transform: rotate(-17deg)}
+.s3 {top: 45%; right: 14.5%; transform: rotate(16deg); width: 2.8%}
+.s4 {top: 42%; right: 13%; transform: rotate(-13deg); width: 1.2%}
+
+.sound {
+  position: absolute;
+  z-index: 2;
+  top: max(24px, env(safe-area-inset-top));
+  right: max(28px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 18px;
+  min-height: 46px;
+  border: 2px solid white;
+  border-radius: 40px;
+  color: #a2475f;
+  font-size: 1.13rem;
+  background: #fffaf9;
+  box-shadow: 0 3px 0 #efb6c3, 0 5px 14px #ba3a551a;
+}
+.sound svg {width: 21px; color: #ec6287}
+.sound[aria-pressed=true] {color: white; background: #e34a74; box-shadow: 0 3px 0 #ca4168}
+.sound[aria-pressed=true] svg {color: white; animation: sway .9s ease-in-out infinite alternate}
+.status {position: absolute; top: 82px; right: 1rem; z-index: 2}
+.status:not(:empty) {padding: .5em 1em; background: white; border-radius: 1em}
+
+/* One padded paper keepsake */
+main {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 72px var(--space) 46px;
+  place-items: center;
+}
+.paper {
+  width: min(100%, 550px);
+  min-width: 0;
+  position: relative;
+  border-radius: 48px;
+  background: var(--milk);
+  border: 4px solid white;
+  box-shadow: 0 0 0 2px #ffbecb, 0 8px 0 1px #ffbdc6, 0 26px 46px -7px #c452683d;
+  text-align: center;
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  pointer-events: none;
+  border: 2px dashed var(--stitch);
+  border-radius: 34px;
+}
+.bow {
+  position: absolute;
+  left: 50%;
+  width: clamp(100px, 14.5svh, 138px);
+  top: 12px;
+  transform: translate(-50%, -51%) rotate(-5deg);
+  filter: drop-shadow(0 5px 4px #be3d6230);
+  z-index: 1;
+}
+section {
+  padding: clamp(62px, 9svh, 88px) 28px clamp(40px, 6svh, 62px);
+  animation: reveal .42s ease-out both;
+}
+.portrait {width: 100%; position: relative}
+.puppy {
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+  border-radius: 48%;
+}
+.puppy img, .appeal img {
+  display: block;
+  position: relative;
+  height: var(--puppy-size);
+  max-width: 100%;
+  object-fit: contain;
+  margin: auto;
+  filter: drop-shadow(0 5px 4px #c76b3e1c);
+}
+.puppy::before {
+  position: absolute;
+  bottom: -1%;
+  left: 6%;
+  width: 88%;
+  height: 9%;
+  content: "";
+  background: #d7855a38;
+  filter: blur(7px);
+  border-radius: 50%;
+}
+.doodle {position: absolute; width: 8%; aspect-ratio: 1; color: #ff96af}
+.d1 {top: 16%; left: 13%; transform: rotate(-17deg)}
+.d2 {top: 53%; right: 10%; transform: rotate(18deg); width: 6%}
+.d3, .d4, .d5 {color: #ffc357}
+.d3 {top: 64%; left: 9%; width: 6.2%}
+.d4 {top: 75%; left: 15%; width: 3.3%}
+.d5 {top: 12%; right: 15%; width: 5.8%}
+h1, h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--rose);
+  font: 700 clamp(2rem, 5.7svh, 3rem)/1.48 Mali, Itim, sans-serif;
+  -webkit-text-stroke: .018em;
+  text-shadow: 0 3px #ffdae2;
+  margin: clamp(12px, 2.3svh, 24px) 0 5px;
+}
+h1 svg {color: #ff92a9; width: .59em; height: .95em; margin: .1em .22em 0}
+h1 svg:last-child {transform: scaleX(-1)}
+h2 svg {width: .72em; height: .74em; margin-left: .22em; transform: rotate(13deg)}
+p {
+  font-size: clamp(1.35rem, 2.85svh, 1.65rem);
+  line-height: 1.41;
+  text-wrap: balance;
+}
+.action, .tease {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .48em;
+  font: 700 1.42rem/1.45 Mali, Itim, sans-serif;
+  min-height: 66px;
+  min-width: 260px;
+  color: white;
+  border-radius: 99px;
+  padding: .52em 1.5em;
+  border: 2px solid #ff81a0;
+  background: linear-gradient(#ff849e, #fa567f 85%);
+  box-shadow: inset 0 2px 0 #ffffff52, 0 5px 0 #dc3d69, 0 11px 18px #ff5e873d;
+  text-shadow: 0 1px 3px #ba2049a6;
+}
+.action::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 15px;
+  width: 14px;
+  height: 6px;
+  transform: rotate(-28deg);
+  background: #ffffff91;
+  border-radius: 100%;
+}
+.action svg {width: 1.08em; height: 1.04em}
+#cover .action, #hug .action {margin-top: clamp(19px, 3.35svh, 32px)}
+#cover .action svg {width: 1.44em; height: 1.26em; transform: rotate(-8deg)}
+
+/* The letter and each playful reply */
+.close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  color: #be6376;
+  border-radius: 50%;
+  padding: 10px;
+}
+.close svg {width: 24px}
+.appeal {display: grid; place-items: center; height: calc(var(--puppy-size) * .84)}
+.appeal img {height: inherit; max-width: 86%}
+.appeal img[data-pose="nap"] {height: auto; max-height: 100%; max-width: 85%}
+.note, #hug p {font-size: clamp(1.25rem, 2.7svh, 1.5rem)}
+.replies {display: flex; gap: 16px; justify-content: center; margin-top: clamp(22px, 3.6svh, 34px)}
+.replies button {min-width: 0; min-height: 60px; padding-inline: 1em; font-size: 1.25rem}
+.tease {
+  border-color: #ffc5d0;
+  background: #ffedf0;
+  color: #b23858;
+  box-shadow: 0 5px #f3b5c2;
+  text-shadow: none;
+}
+#hug {padding-bottom: 25px}
+#hug .puppy img {height: calc(var(--puppy-size) * .92)}
+.quiet {
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 9px 12px;
+  min-height: 44px;
+  color: #9f5864;
+  font-size: 1.12rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: #f3bec5;
+}
+.confetti img {position: absolute; width: var(--size); left: var(--x); top: var(--y)}
+@media (hover: hover) {
+  .action:hover, .sound:hover, .tease:hover {transform: translateY(-3px); filter: saturate(1.15)}
+  .puppy:hover {transform: rotate(-4deg) scale(1.035)}
+  .quiet:hover {color: #d03767}
+  .close:hover {background: #ffedf1}
+}
+.action:active, .tease:active {transform: translateY(3px); box-shadow: 0 2px #db5980}
+@keyframes sway {to {transform: rotate(-15deg)}}
+@keyframes reveal {from {opacity: 0; transform: translateY(10px) scale(.98)}}
+
+@media (max-width: 1120px) {
+  .floaties {width: 100%}
+  .heart {left: 4%}
+  .heart-small {left: 9%}
+  .patch {right: 3%}
+  .star {right: 5%}
+  .s3 {right: 5%}
+  .s4 {right: 3%}
+  .trail {left: -3%}
+}
+@media (max-width: 740px) {
+  main {padding-top: max(110px, calc(env(safe-area-inset-top) + 85px)); padding-bottom: max(65px, env(safe-area-inset-bottom))}
+  .sound {top: max(15px, env(safe-area-inset-top)); right: 16px; min-height: 42px; padding: 5px 14px; font-size: 1rem; gap: 6px}
+  .sound svg {width: 18px}
+  .status {top: 64px}
+  .heart {width: 11%; top: 6%; left: 8%}
+  .star {width: 8%; top: 4%; left: 22%}
+  .patch {width: 16%; top: auto; bottom: 1%; right: 9%}
+  .heart-small {width: 7%; top: auto; bottom: 5%; left: 12%}
+  .trail {width: 32%; top: auto; height: 7%; bottom: 3%; left: 22%; transform: rotate(12deg)}
+  .t1 {left: 3%; top: 3%; width: 5%}
+  .t2 {top: 6.5%; left: 5%}
+  .t5 {top: auto; bottom: 6%; right: 28%; width: 5%}
+  .s1 {top: 3%; left: 38%; width: 4%}
+  .s2 {top: auto; bottom: 3%; right: 38%; width: 4%}
+  .s3, .s4, .t3, .t4, .t6 {display: none}
+}
+@media (max-width: 600px) {
+  :root {--puppy-size: min(59vw, 32svh, 268px)}
+  .backdrop {background-size: auto, 38px 38px, 38px 38px, auto}
+  .paper {border-width: 3px; border-radius: 36px}
+  .paper::before {inset: 7px; border-radius: 27px}
+  .bow {width: min(27vw, 116px); top: 7px}
+  section {padding: min(18vw, 75px) 17px min(11.7vw, 52px)}
+  .d1 {left: 8%}
+  .d2 {right: 7%}
+  .d3 {left: 6%}
+  .d4 {left: 11%}
+  .d5 {right: 9%}
+  h1, h2 {font-size: clamp(1.4rem, 8.2vw, 2.8rem); margin-top: 16px}
+  h1 svg {margin-inline: .18em}
+  p {font-size: clamp(1.25rem, 5.6vw, 1.55rem)}
+  .action {min-width: min(223px, 66vw); min-height: 56px; font-size: 1.21rem; padding-inline: 1.1em}
+  .appeal {height: calc(var(--puppy-size) * .9)}
+  .note, #hug p {font-size: clamp(1.05rem, 4.65vw, 1.4rem)}
+  .replies {gap: 10px}
+  .replies button {font-size: clamp(.96rem, 4.4vw, 1.2rem); padding-inline: .87em; min-height: 52px}
+  .close {top: 15px; right: 15px}
+  #hug {padding-bottom: 20px}
+  .quiet {font-size: 1.03rem}
+}
+@media (max-height: 735px) {
+  .bow {width: min(24vw, 100px)}
+  section {padding-top: 55px; padding-bottom: 38px}
+  h1, h2 {margin-top: 9px}
+  #cover .action, #hug .action, .replies {margin-top: 18px}
+  .quiet {margin-top: 10px}
+}
+@media (max-width: 740px) and (max-height: 735px) {
+  main {padding-block: max(89px, calc(env(safe-area-inset-top) + 68px)) 58px}
+  .patch, .heart-small, .trail {bottom: 1%}
+  .heart-small {bottom: 2%}
+  .patch {width: min(13%, 57px)}
+  .heart {width: min(10%, 45px); top: 4%}
+  .star {width: min(8%, 34px)}
+}
+@media (max-width: 600px) and (max-height: 650px) {
+  :root {--puppy-size: min(52vw, 29svh)}
+  main {padding-block: max(80px, calc(env(safe-area-inset-top) + 62px)) 50px}
+  .bow {width: 73px}
+  .sound {top: max(9px, env(safe-area-inset-top))}
+  section {padding-block: 47px 30px}
+  #hug {padding-bottom: 14px}
+  p {font-size: 1.16rem}
+  .note, #hug p {font-size: 1.03rem}
+  .action, .replies button {min-height: 48px}
+  .quiet {padding-block: 6px; margin-top: 6px}
+}
+@media (max-width: 350px) {
+  h1, h2 {font-size: 7.65vw}
+  .replies button {padding-inline: .68em}
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {animation: none !important; transition: none !important}
+}
